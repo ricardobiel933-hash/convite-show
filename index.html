@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Show Ao Vivo • Agalima Carlos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fontes profissionais -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: black;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Fundo estilo palco */
+    .palco {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,0,0,0.4), transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(255,0,0,0.2), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(255,0,0,0.2), transparent 60%),
+        black;
+      z-index: -1;
+      animation: luzes 4s infinite alternate;
+    }
+
+    @keyframes luzes {
+      from { filter: brightness(100%); }
+      to { filter: brightness(140%); }
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .convite {
+      background: rgba(0,0,0,0.85);
+      border: 2px solid red;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 40px red;
+      animation: pulsar 2s infinite alternate;
+    }
+
+    @keyframes pulsar {
+      from { box-shadow: 0 0 20px red; }
+      to { box-shadow: 0 0 60px red; }
+    }
+
+    .foto {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid red;
+      margin-bottom: 15px;
+    }
+
+    .titulo {
+      font-size: 40px;
+      font-weight: 900;
+      color: red;
+      text-shadow: 0 0 20px red;
+      animation: flash 1.5s infinite alternate;
+    }
+
+    @keyframes flash {
+      from { opacity: 0.7; }
+      to { opacity: 1; }
+    }
+
+    .sub {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .info {
+      border: 1px solid red;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 15px;
+      background: rgba(255,0,0,0.1);
+    }
+
+    .botao {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: red;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px red;
+      transition: 0.3s;
+    }
+
+    .botao:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px red;
+    }
+
+    .whatsapp {
+      background: #25d366;
+      box-shadow: 0 0 20px #25d366;
+    }
+
+    .rodape {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="palco"></div>
+
+<div class="container">
+
+<div class="convite">
+
+<img src="agalima.jpg" class="foto">
+
+<div class="titulo">AGALIMA CARLOS</div>
+
+<div class="sub">SHOW AO VIVO • EXPERIÊNCIA REAL</div>
+
+<div class="info">
+📅 31 OUTUBRO 2026<br>
+⏰ 23:00 HORAS
+</div>
+
+<button class="botao" onclick="confirmar()">CONFIRMAR PRESENÇA</button>
+
+<br>
+
+<button class="botao whatsapp" onclick="whatsapp()">ENVIAR NO WHATSAPP</button>
+
+<div class="rodape">
+Você foi selecionado para este evento exclusivo
+</div>
+
+</div>
+
+</div>
+
+<!-- Música automática Gusttavo Lima -->
+<audio autoplay loop id="musica">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// tentar ativar som automaticamente
+window.onload = function() {
+  const musica = document.getElementById("musica");
+  musica.volume = 0.7;
+  musica.play().catch(() => {
+    document.body.addEventListener("click", () => musica.play(), { once: true });
+  });
+}
+
+function confirmar(){
+  alert("Presença confirmada. Prepare-se para o show.");
+}
+
+function whatsapp(){
+  let link = window.location.href;
+  let msg = "Convite exclusivo para o show de Agalima Carlos: " + link;
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg));
+}
+
+</script>
+
+</body>
+</html>
